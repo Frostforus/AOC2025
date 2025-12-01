@@ -3,27 +3,23 @@ def yield_line(input_file):
         for line in f:
             yield line
 
-#6700
-def check_zero_passes(current_number: int, new_number: int):
-    sum = current_number + new_number
 
-    zero_passes = 0
+def check_zero_passes(initial: int, addend: int) -> int:
+    """
+    Task 2 calculate the total number of times the dial passes or stops on 0.
+    return the number of passes
+    """
+    passes = abs(addend) // 100
+    last2_sig = abs(addend) - (abs(addend) // 100 * 100)
 
-    if sum > 0:
-        zero_passes += abs(sum // 100)
-    elif sum < 0:
-        if current_number > 0:
-            zero_passes += abs(sum // 100)
-            if sum % 100 == 0:
-                zero_passes += 1
-        elif sum %100 != 0 :
-            zero_passes += abs(sum // 100) - 1
-        else:
-            zero_passes += abs(sum // 100)
-    elif sum == 0:
-        zero_passes += 1
+    if addend < 0 and initial != 0:
+        if last2_sig >= initial:
+            passes += 1
+    else:
+        if last2_sig + initial >= 100:
+            passes += 1
 
-    return zero_passes
+    return passes
 
 
 def get_number_of_zeroes_from_file(input_file: str) -> int:
@@ -48,20 +44,9 @@ def get_number_of_zeroes_from_file(input_file: str) -> int:
         steps = int(line[1:]) * direction
 
         z_count += check_zero_passes(current_number, steps)
-        # Since the dial is circular and has 100 numbers, we can simulate this by getting the modular.
-
         current_number = (current_number + steps) % 100
 
     return z_count
-
-
-def get_new_number_of_zeroes_from_file(input_file: str) -> int:
-    """
-    Task 2
-    Returns the number of times 0 was passed or hit while rotating the dial
-    """
-
-    return
 
 
 if __name__ == '__main__':
