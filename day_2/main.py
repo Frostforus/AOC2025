@@ -118,34 +118,45 @@ def generate_repeating_numbers_in_range(_range: tuple[int, ...]) -> list[int]:
     valid_lengths = []
     _0_length = len(str(_range[0]))
     _1_length = len(str(_range[1]))
+    possible_divisions = range(1,_1_length)
     for length in range(_0_length, _1_length + 1):
-        if length % 2 == 0:
-            valid_lengths.append(length)
-    _return_list = []
+        for div in possible_divisions:
+            if length % div == 0 and div != length:
+                valid_lengths.append((div,length))
+    _return_list = set()
 
+    used_lengths = {}
     # For each valid length, generate repeating numbers
-    for length in valid_lengths:
-        length_by_2 = int(length / 2)
+    for div, length in valid_lengths:
+        length_by_div = div
 
         # Determine the starting "half" value
         # If the range start has fewer digits, begin at the smallest N-digit number
-        if int(_0_length / 2) != length_by_2:
-            starting_number = 10 ** (length_by_2 - 1)
+        if int(_0_length / div) != length_by_div:
+            starting_number = 10 ** (length_by_div - 1)
         else:
-            starting_number = int(str(_range[0])[:length_by_2])
+            starting_number = int(str(_range[0])[:length_by_div])
 
         # End at the largest N-digit number (exclusive)
-        ending_number = 10 ** length_by_2
+        ending_number = 10 ** length_by_div
+
 
         # Generate each repeating number by duplicating the half
         for i in range(starting_number, ending_number):
-            possible_number = int(str(i) + str(i))
+            possible_number = int(str(i) * int(length/div))
             if possible_number > _range[1]:
                 break
             if possible_number < _range[0]:
                 continue
-            _return_list.append(possible_number)
+            _return_list.add(possible_number)
+            if not used_lengths.get(div):
+                used_lengths[div] = set()
+            used_lengths[div].add(possible_number)
 
+    _list = list(_return_list)
+    _list.sort()
+
+    print(f"{_range}:{used_lengths}")
     return _return_list
 
 
@@ -164,7 +175,7 @@ def generate_repeating_numbers_from_ranges(ranges: list[tuple[int, ...]]) -> int
     """
     _sum = 0
     for _range in ranges:
-        _sum += sum(generate_repeating_numbers_in_range(_range))
+        _sum += sum(list(generate_repeating_numbers_in_range(_range)))
     return _sum
 
 
@@ -225,5 +236,6 @@ def run_time_test(function: Callable, number_of_runs: int = 100) -> None:
 
 if __name__ == '__main__':
     # Expected output for the test input: 18700015741
-    run_time_test(unoptimized_run)
-    run_time_test(optimized_run)
+    print(optimized_run("input_test.txt"))
+    # run_time_test(unoptimized_run)
+    # run_time_test(optimized_run) 4174379265
