@@ -16,7 +16,7 @@ Usage:
 
     Expects an 'input.txt' file in the current directory containing the ranges.
 """
-
+import re
 import timeit
 from typing import Tuple, List, Callable
 
@@ -64,14 +64,10 @@ def check_repeating(number: int) -> bool:
         True if the number is repeating, False otherwise.
         Numbers with odd digit counts always return False.
     """
-    number_as_string = str(number)
-    length = len(number_as_string)
-    if length % 2 != 0:
-        return False
 
-    halfway = int(length / 2)
 
-    return number_as_string[:halfway] == number_as_string[halfway:]
+    return re.search(r"\b(\d+)\1+\b", str(number))
+
 
 
 def get_repeating_numbers_from_ranges(ranges: list[tuple[int, ...]]) -> int:
@@ -87,12 +83,12 @@ def get_repeating_numbers_from_ranges(ranges: list[tuple[int, ...]]) -> int:
     Returns:
         The sum of all repeating numbers found across all ranges.
     """
-    sum = 0
+    _set = set()
     for _range in ranges:
         for i in range(_range[0], _range[1] + 1):
             if check_repeating(i):
-                sum += i
-    return sum
+                _set.add(i)
+    return sum(list(_set))
 
 
 def generate_repeating_numbers_in_range(_range: tuple[int, ...]) -> list[int]:
@@ -240,6 +236,6 @@ def run_time_test(function: Callable, number_of_runs: int = 100) -> None:
 
 if __name__ == '__main__':
     # Expected output for the test input: 18700015741
-    print(optimized_run("input_test.txt"))
+    print(unoptimized_run("input.txt"))
     # run_time_test(unoptimized_run)
     # run_time_test(optimized_run) 4174379265
