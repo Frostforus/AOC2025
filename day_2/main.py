@@ -127,34 +127,38 @@ def generate_repeating_numbers_in_range(_range: tuple[int, ...]) -> list[int]:
 
     used_lengths = {}
     # For each valid length, generate repeating numbers
-    for div, length in valid_lengths:
-        length_by_div = div
+    for div, length in valid_lengths: ## lenght by div isnt correct
+        length_by_div = int(length / div)
 
         # Determine the starting "half" value
         # If the range start has fewer digits, begin at the smallest N-digit number
-        if int(_0_length / div) != length_by_div:
-            starting_number = 10 ** (length_by_div - 1)
-        else:
-            starting_number = int(str(_range[0])[:length_by_div])
-
+        # if int(_0_length / div) != length_by_div:
+        #     starting_number = 10 ** (length_by_div - 1)
+        # else:
+        #     starting_number = int(str(_range[0])[:length_by_div])
+        starting_number = 10 ** (length_by_div - 1)
         # End at the largest N-digit number (exclusive)
-        ending_number = 10 ** length_by_div
+        ending_number = 10 ** (length_by_div )
 
 
         # Generate each repeating number by duplicating the half
         for i in range(starting_number, ending_number):
-            possible_number = int(str(i) * int(length/div))
+            possible_number = int(str(i) * div)
             if possible_number > _range[1]:
                 break
             if possible_number < _range[0]:
                 continue
             _return_list.add(possible_number)
+
             if not used_lengths.get(div):
                 used_lengths[div] = set()
             used_lengths[div].add(possible_number)
 
     _list = list(_return_list)
     _list.sort()
+    for x in used_lengths.keys():
+        used_lengths[x] = list(used_lengths[x])
+        used_lengths[x].sort()
 
     print(f"{_range}:{used_lengths}")
     return _return_list
