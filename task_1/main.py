@@ -1,3 +1,4 @@
+import timeit
 from collections.abc import Iterator
 
 
@@ -76,4 +77,9 @@ def get_number_of_zeroes_from_file(input_file: str, starting_number: int = 50, d
 
 
 if __name__ == '__main__':
-    print(get_number_of_zeroes_from_file("input.txt"))
+    number_of_runs = 10000
+    time_taken = timeit.timeit(
+        lambda: get_number_of_zeroes_from_file("input.txt"),
+        number=number_of_runs
+    )
+    print(f"Average over {number_of_runs} runs: {time_taken / number_of_runs:.4f}s")
