@@ -17,8 +17,8 @@ Usage:
     Expects an 'input.txt' file in the current directory containing the ranges.
 """
 import re
-import timeit
-from typing import Tuple, List, Callable
+from typing import Tuple, List
+from utils import run_time_test
 
 
 def get_line_from_file(file: str) -> str:
@@ -216,22 +216,6 @@ def optimized_run(file: str = "input.txt") -> int:
     return generate_repeating_numbers_from_ranges(ranges)
 
 
-def run_time_test(function: Callable, number_of_runs: int = 100) -> None:
-    """
-    Benchmark a function by running it multiple times and reporting average execution time.
-
-    Args:
-        function: The function to benchmark. Must accept a file path as its only argument.
-        number_of_runs: Number of times to execute the function for averaging.
-
-    Prints:
-        The function name and average execution time per run.
-    """
-    time_taken = timeit.timeit(
-        lambda: function("input.txt"),
-        number=number_of_runs
-    )
-    print(f"{function.__name__}: Average over {number_of_runs} runs: {time_taken / number_of_runs:.5f}s")
 
 
 if __name__ == '__main__':

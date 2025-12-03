@@ -1,6 +1,8 @@
 import timeit
 from typing import Iterator
 
+from utils import run_time_test
+
 
 def yield_line(input_file: str) -> Iterator[str]:
     """
@@ -15,6 +17,7 @@ def yield_line(input_file: str) -> Iterator[str]:
     with open(input_file) as f:
         for line in f:
             yield line.strip()
+
 
 def find_joltage():
     sum = 0
@@ -51,10 +54,45 @@ def find_joltage():
         print(digits)
     print(sum)
 
+
+def find_joltage_v2(file="input.txt", number_of_digits=12):
+    _sum = 0
+    for j, line in enumerate(yield_line(file)):
+        power_digits: dict[int, None | int] = {x: None for x in range(1, number_of_digits + 1)}
+
+        line_len = len(line)
+
+        for i, num in enumerate(line):
+            num = int(num)
+            continue_flag = False
+
+            for digit in power_digits:
+                if power_digits[digit] is None:
+                    power_digits[digit] = num
+                    continue_flag = True
+                    break
+
+                elif num > power_digits[digit] and i < line_len - (number_of_digits - digit):
+                    power_digits[digit] = num
+
+                    for later_digit in power_digits:
+                        if later_digit > digit:
+                            power_digits[later_digit] = None
+
+                    continue_flag = True
+                    break
+
+            if continue_flag:
+                continue
+
+        current_max = sum([v * 10 ** (number_of_digits - k) for (k, v) in power_digits.items()])
+        _sum += current_max
+
+    #     print(f"Line {j}: {line} -> {current_max}")
+    # print(_sum)
+
+
 if __name__ == '__main__':
-    number_of_runs = 100
-    time_taken = timeit.timeit(
-        lambda: find_joltage(),
-        number=number_of_runs
-    )
-    print(f"Average over {number_of_runs} runs: {time_taken / number_of_runs:.4f}s")
+    # 169709990062889
+    #00756s
+    run_time_test(find_joltage_v2)
