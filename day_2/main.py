@@ -236,6 +236,6 @@ def run_time_test(function: Callable, number_of_runs: int = 100) -> None:
 
 if __name__ == '__main__':
     # Expected output for the test input: 18700015741
-    print(unoptimized_run("input.txt"))
-    # run_time_test(unoptimized_run)
+    # print(unoptimized_run("input.txt"))
+    run_time_test(unoptimized_run)
     # run_time_test(optimized_run) 4174379265
