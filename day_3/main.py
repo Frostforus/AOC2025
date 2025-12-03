@@ -1,3 +1,4 @@
+import timeit
 from typing import Iterator
 
 
@@ -15,19 +16,18 @@ def yield_line(input_file: str) -> Iterator[str]:
         for line in f:
             yield line.strip()
 
-
-if __name__ == "__main__":
+def find_joltage():
     sum = 0
-    for j,line in enumerate(yield_line("input.txt")):
+    for j, line in enumerate(yield_line("input.txt")):
         current_max = 0
         first_digit: int | None = None
         second_digit: int | None = None
 
         line_len = len(line)
-        digits = {x:0 for x in range(1,10)}
+        digits = {x: 0 for x in range(1, 10)}
         for i, num in enumerate(line):
             digits[int(num)] += 1
-            #conv num here
+            # conv num here
             if not first_digit:
                 first_digit = int(num)
                 continue
@@ -41,9 +41,6 @@ if __name__ == "__main__":
                 second_digit = int(num)
                 continue
 
-
-
-
             if int(num) > second_digit:
                 second_digit = int(num)
 
@@ -53,3 +50,11 @@ if __name__ == "__main__":
         print(f"Line {j}: {line} -> {current_max}")
         print(digits)
     print(sum)
+
+if __name__ == '__main__':
+    number_of_runs = 100
+    time_taken = timeit.timeit(
+        lambda: find_joltage(),
+        number=number_of_runs
+    )
+    print(f"Average over {number_of_runs} runs: {time_taken / number_of_runs:.4f}s")
