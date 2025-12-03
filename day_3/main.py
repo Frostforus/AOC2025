@@ -19,7 +19,7 @@ def yield_line(input_file: str) -> Iterator[str]:
             yield line.strip()
 
 
-def find_joltage():
+def find_joltage(fasz):
     sum = 0
     for j, line in enumerate(yield_line("input.txt")):
         current_max = 0
@@ -49,10 +49,10 @@ def find_joltage():
 
         current_max = first_digit * 10 + second_digit
         sum += current_max
-
-        print(f"Line {j}: {line} -> {current_max}")
-        print(digits)
-    print(sum)
+    #
+    #     print(f"Line {j}: {line} -> {current_max}")
+    #     print(digits)
+    # print(sum)
 
 
 def find_joltage_v2(file="input.txt", number_of_digits=12):
@@ -95,4 +95,4 @@ def find_joltage_v2(file="input.txt", number_of_digits=12):
 if __name__ == '__main__':
     # 169709990062889
     #00756s
-    run_time_test(find_joltage_v2)
+    run_time_test(find_joltage)
